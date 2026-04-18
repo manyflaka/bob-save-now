@@ -1,0 +1,83 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2867
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html>\
+<head>\
+  <title>Save Bobrisky</title>\
+  <style>\
+    body \{\
+      font-family: Arial;\
+      text-align: center;\
+      background: black;\
+      color: white;\
+      padding: 40px;\
+    \}\
+    input, button \{\
+      padding: 10px;\
+      margin: 10px;\
+    \}\
+  </style>\
+</head>\
+<body>\
+\
+<h1>\uc0\u55357 \u57000  Save Bobrisky \u55357 \u57000 </h1>\
+<p>Join the movement. Limited spots left!</p>\
+\
+<input id="name" placeholder="Your name">\
+<button onclick="join()">Support</button>\
+\
+<p id="result"></p>\
+\
+<h2>\uc0\u55356 \u57286  Leaderboard</h2>\
+<ul id="board"></ul>\
+\
+<script>\
+const urlParams = new URLSearchParams(window.location.search);\
+const ref = urlParams.get("ref");\
+\
+async function join() \{\
+  const name = document.getElementById("name").value;\
+\
+  const res = await fetch("/support", \{\
+    method: "POST",\
+    headers: \{"Content-Type": "application/json"\},\
+    body: JSON.stringify(\{ name, ref \})\
+  \});\
+\
+  const data = await res.json();\
+\
+  const link = `$\{window.location.origin\}?ref=$\{data.id\}`;\
+\
+  document.getElementById("result").innerHTML = `\
+    \uc0\u9989  You are supporter #$\{data.count\}<br><br>\
+    \uc0\u55357 \u56599  Invite friends:<br>\
+    <input value="$\{link\}" style="width:80%">\
+  `;\
+\
+  loadBoard();\
+\}\
+\
+async function loadBoard() \{\
+  const res = await fetch("/leaderboard");\
+  const data = await res.json();\
+\
+  const board = document.getElementById("board");\
+  board.innerHTML = "";\
+\
+  data.forEach(user => \{\
+    const li = document.createElement("li");\
+    li.textContent = `$\{user.name\} - $\{user.referrals\} invites`;\
+    board.appendChild(li);\
+  \});\
+\}\
+\
+loadBoard();\
+</script>\
+\
+</body>\
+</html>}
